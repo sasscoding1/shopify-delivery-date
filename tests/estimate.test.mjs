@@ -74,3 +74,9 @@ test('wrong settings are ignored or fall back', () => {
   assert.deepEqual(run('2027-01-11T10:00:00Z', { closedFrom: '11/01/2027', closedTo: '2027-02-31' }), normal);
   assert.deepEqual(run('2027-01-11T10:00:00Z', { closedFrom: '2027-01-20', closedTo: '2027-01-01' }), normal);
 });
+
+test('dates that already end with a dot do not get a second one', () => {
+  assert.equal(DeliveryDate.fill('Between [from] and [to].', '[to]', 'Do., 7. Jan.'), 'Between [from] and Do., 7. Jan.');
+  assert.equal(DeliveryDate.fill('Back on [back].', '[back]', 'Mon, Jan 4'), 'Back on Mon, Jan 4.');
+  assert.equal(DeliveryDate.fill('[from] - [to]', '[from]', 'Mo., 4. Jan.'), 'Mo., 4. Jan. - [to]');
+});
