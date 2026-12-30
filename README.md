@@ -38,7 +38,8 @@ Needs an Online Store 2.0 theme. Try it on a copy of your theme first.
 - Weekends are Saturday and Sunday. Public holidays outside the break are not skipped.
 - It's an estimate and doesn't ask the carrier.
 - The section sits below the main product area, not next to the buy button.
-- Checked with unit tests and Shopify Theme Check. Not yet run in a live store.
+- It reads the variant that is selected when the page loads. It doesn't hide itself if the shopper then picks a sold-out one.
+- Checked with unit tests, Shopify Theme Check and a page rendered with [LiquidJS](https://liquidjs.com/) in Chrome. Not yet run in a live store.
 
 ## Tests
 
