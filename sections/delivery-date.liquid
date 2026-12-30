@@ -63,6 +63,7 @@
   .delivery-date__text,
   .delivery-date__note {
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .delivery-date__note {
@@ -87,14 +88,19 @@
       const text = this.querySelector('[data-text]');
       const note = this.querySelector('[data-note]');
 
-      text.textContent = this.dataset.message
-        .replaceAll('[from]', format(result.from))
-        .replaceAll('[to]', format(result.to));
+      const fill = DeliveryDate.fill;
+      text.textContent = fill(fill(this.dataset.message, '[from]', format(result.from)), '[to]', format(result.to));
 
       if (result.reopens && this.dataset.closedMessage) {
-        note.textContent = this.dataset.closedMessage.replaceAll('[back]', format(result.reopens));
+        note.textContent = fill(this.dataset.closedMessage, '[back]', format(result.reopens));
         note.hidden = false;
       }
+    }
+
+    // Some languages end a short month with a dot ("7. Jan."), so don't add a second one.
+    static fill(message, key, date) {
+      const atEnd = date.endsWith('.') ? date : `${date}.`;
+      return message.replaceAll(`${key}.`, atEnd).replaceAll(key, date);
     }
 
     static readConfig(data) {
